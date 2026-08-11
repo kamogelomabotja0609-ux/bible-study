@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Activating Your Faith 🌸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.8), transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,.7), transparent 25%),
+        linear-gradient(135deg, #ffd9ee, #eadcff, #f7d9f0);
+    color: #4d3158;
+    overflow: hidden;
+}
+
+/* Decorative flowers */
+
+.flower {
+    position: fixed;
+    font-size: 28px;
+    opacity: .55;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.f1 { top: 5%; left: 5%; }
+.f2 { top: 12%; right: 7%; }
+.f3 { bottom: 8%; left: 8%; }
+.f4 { bottom: 12%; right: 6%; }
+.f5 { top: 48%; left: 2%; }
+.f6 { top: 45%; right: 2%; }
+
+/* Main container */
+
+.app {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    width: min(900px, 94vw);
+    height: min(720px, 90vh);
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 35px;
+    box-shadow: 0 25px 70px rgba(105,57,120,.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Top */
+
+.top {
+    padding: 20px 30px 10px;
+    text-align: center;
+}
+
+.series {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9b62aa;
+    font-weight: 600;
+}
+
+.progress {
+    height: 6px;
+    background: #f0d9ee;
+    border-radius: 20px;
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d77bc1, #8661c5);
+    transition: width .5s ease;
+}
+
+/* Pages */
+
+.page {
+    flex: 1;
+    padding: 25px 55px;
+    overflow-y: auto;
+    text-align: center;
+    display: none;
+    animation: fadeIn .6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(48px, 7vw, 78px);
+    color: #77458c;
+    line-height: 1;
+    margin: 20px 0;
+}
+
+h2 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(38px, 5vw, 58px);
+    color: #754387;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #92549d;
+    margin: 20px 0 10px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #805a86;
+    line-height: 1.7;
+}
+
+.handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    line-height: 1.45;
+}
+
+.scripture {
+    background: linear-gradient(135deg, #fff0fa, #f1e9ff);
+    border-left: 5px solid #a76bc0;
+    border-radius: 18px;
+    padding: 18px 24px;
+    margin: 20px auto;
+    max-width: 720px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.reference {
+    font-weight: 700;
+    color: #8751a0;
+    margin-bottom: 7px;
+}
+
+.key {
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff8fd;
+    border: 1px dashed #c18acb;
+    max-width: 700px;
+}
+
+.big {
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: #7a438c;
+}
+
+/* Interactive questions */
+
+.question {
+    margin: 25px auto;
+    max-width: 700px;
+}
+
+.question-text {
+    font-family: 'Caveat', cursive;
+    font-size: 42px;
+    color: #713d83;
+    margin-bottom: 20px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.answer {
+    border: 2px solid #e2b9e1;
+    background: rgba(255,255,255,.75);
+    padding: 15px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .25s;
+}
+
+.answer:hover {
+    transform: translateY(-3px);
+    background: #f9e8fa;
+}
+
+.answer.correct {
+    background: #e4f8e9;
+    border-color: #72b889;
+    color: #28683d;
+}
+
+.answer.wrong {
+    background: #fff0f2;
+    border-color: #df8d9d;
+    color: #9b3d4f;
+}
+
+/* Flow diagram */
+
+.flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.flow-box {
+    background: linear-gradient(135deg,#f9dff0,#eee0ff);
+    padding: 15px 20px;
+    border-radius: 18px;
+    font-weight: 600;
+}
+
+.arrow {
+    font-size: 25px;
+    color: #9b5bad;
+}
+
+/* Buttons */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 18px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.prev {
+    background: #eee1ef;
+    color: #71457b;
+}
+
+.next {
+    background: linear-gradient(135deg,#d67bc0,#8963c8);
+    color: white;
+    box-shadow: 0 7px 18px rgba(130,76,155,.25);
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    animation: fall 1.2s ease-out forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(350px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:600px) {
+    .page {
+        padding: 20px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        height: 94vh;
+    }
+
+    .flow {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower f1">🌸</div>
+<div class="flower f2">🌷</div>
+<div class="flower f3">🌺</div>
+<div class="flower f4">🌸</div>
+<div class="flower f5">💜</div>
+<div class="flower f6">🌷</div>
+
+<div class="app">
+
+<div class="card">
+
+<div class="top">
+    <div class="series">August Bible Study Series</div>
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+
+<h1>Activating Your Faith</h1>
+
+<p class="subtitle">
+    <strong>For Purpose & Destiny</strong>
+</p>
+
+<div class="scripture">
+    <div class="reference">Hebrews 10:38 KJV</div>
+    "Now the just shall live by faith: but if any man draw back,
+    my soul shall have no pleasure in him."
+</div>
+
+<p class="handwritten">
+    Before we talk about purpose...
+    let's think about something very simple.
+</p>
+
+<h3>The Product & The Manufacturer</h3>
+
+<p class="subtitle">
+    Who made you?
+</p>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page">
+
+<h2>Imagine...</h2>
+
+<p class="handwritten">
+    You walk into a phone shop.<br><br>
+    You finally buy the phone you've always wanted.<br><br>
+    Everything works perfectly.
+</p>
+
+<div class="key">
+    <div class="big">Now imagine...</div>
+    Someone uses that phone to chop tomatoes.
+</div>
+
+<p class="handwritten">
+    You would probably ask...
+</p>
+
+<div class="question-text">
+    "What are you doing?"
+</div>
+
+<p class="subtitle">
+    The phone can be used incorrectly.<br>
+    But it cannot flourish outside of its design.
+</p>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page">
+
+<h2>Another Example...</h2>
+
+<p class="handwritten">
+    Imagine you buy a brand-new car.
+</p>
+
+<div class="scripture">
+    The manufacturer says:<br><br>
+    <strong>"This car runs on petrol."</strong>
+</div>
+
+<p class="handwritten">
+    But you decide...
+    <br><br>
+    "I don't like petrol."
+    <br>
+    "Orange juice smells nicer."
+</p>
+
+<h3>So you pour orange juice into the tank.</h3>
+
+<p class="subtitle">
+    Who failed?
+    <br><br>
+    The manufacturer?
+    <br>
+    Or did someone ignore the design?
+</p>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page">
+
+<h2>The Manufacturer</h2>
+
+<p class="handwritten">
+    Your phone stops working.
+    <br><br>
+    Who do you call?
+</p>
+
+<div class="key">
+    <div class="big">The manufacturer.</div>
+    <p>Because the designer understands the design.</p>
+</div>
+
+<p class="handwritten">
+    Nobody knows a product better...
+    <br>
+    than the one who made it.
+</p>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page">
+
+<h2>Who Made You?</h2>
+
+<p class="handwritten">
+    Not who raised you.
+    <br>
+    Not who taught you.
+    <br>
+    Not who influenced you.
+</p>
+
+<div class="question-text">
+    Who made you?
+</div>
+
+<div class="scripture">
+    <div class="reference">Genesis 1:1</div>
+    "In the beginning God created..."
+</div>
+
+<div class="key">
+    <div class="big">You are not random.</div>
+    <div class="big">You are not an accident.</div>
+    <div class="big">You were created with intention.</div>
+</div>
+
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page">
+
+<h2>Let's Think...</h2>
+
+<div class="question">
+    <div class="question-text">
+        Who understands the human heart best?
+    </div>
+
+    <div class="answers">
+
+        <div class="answer">Social media</div>
+        <div class="answer">Celebrities</div>
+        <div class="answer">Your friends</div>
+        <div class="answer">Culture</div>
+        <div class="answer">Your emotions</div>
+        <div class="answer" onclick="correct(this)">God ❤️</div>
+
+    </div>
+</div>
+
+</section>
+
+
+<!-- PAGE 7 -->
+
+<section class="page">
+
+<h2>Think Again...</h2>
+
+<div class="question">
+
+    <div class="question-text">
+        Who understands your purpose?
+    </div>
+
+    <div class="answers">
+
+        <div class="answer">Culture</div>
+        <div class="answer">Myself</div>
+        <div class="answer">Other people</div>
+        <div class="answer" onclick="correct(this)">God ❤️</div>
+
+    </div>
+
+</div>
+
+<div class="question">
+
+    <div class="question-text">
+        Who understands your future?
+    </div>
+
+    <div class="answers">
+
+        <div class="answer">My circumstances</div>
+        <div class="answer">My feelings</div>
+        <div class="answer">People</div>
+        <div class="answer" onclick="correct(this)">God ❤️</div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 8 -->
+
+<section class="page">
+
+<h2>The Manual</h2>
+
+<p class="handwritten">
+    Every product has...
+</p>
+
+<div class="flow">
+
+<div class="flow-box">Manufacturer</div>
+<div class="arrow">→</div>
+<div class="flow-box">Design</div>
+<div class="arrow">→</div>
+<div class="flow-box">Manual</div>
+
+</div>
+
+<p class="subtitle">
+    The manual tells you how the product works.
+    <br>
+    What damages it.
+    <br>
+    What it needs.
+    <br>
+    How to care for it.
+    <br>
+    How to restore it.
+</p>
+
+<div class="key">
+    <div class="big">
+        The Bible is not merely a book of rules.
+    </div>
+    <p>
+        It is the Word of the One who designed us.
+    </p>
+</div>
+
+</section>
+
+
+<!-- PAGE 9 -->
+
+<section class="page">
+
+<h2>1. Know That God Created You With A Purpose</h2>
+
+<div class="scripture">
+    <div class="reference">Jeremiah 1:5</div>
+    Before you were formed in the womb,
+    God knew you.
+</div>
+
+<div class="scripture">
+    <div class="reference">Jeremiah 29:11</div>
+    God has thoughts of peace and a future for His people.
+</div>
+
+<div class="key">
+    <div class="big">
+        You are not trying to find a purpose
+        God forgot to give you.
+    </div>
+
+    <br>
+
+    <div class="big">
+        You are discovering the purpose
+        He already established.
+    </div>
+</div>
+
+</section>
+
+
+<!-- PAGE 10 -->
+
+<section class="page">
+
+<h2>2. Faith Begins Where Fear Ends</h2>
+
+<div class="scripture">
+    <div class="reference">2 Timothy 1:7</div>
+    "For God hath not given us the spirit of fear;
+    but of power, and of love, and of a sound mind."
+</div>
+
+<div class="key">
+    <div class="big">
+        Faith is trusting the One
+        who is calling you.
+    </div>
+</div>
+
+<p class="handwritten">
+    Before God calls you to do something,
+    He already knows what He has placed inside you.
+</p>
+
+<p class="subtitle">
+    He supplies grace.<br>
+    He supplies strength.<br>
+    He goes before you.<br>
+    He is trustworthy.
+</p>
+
+</section>
+
+
+<!-- PAGE 11 -->
+
+<section class="page">
+
+<h2>3. Never Despise Small Beginnings</h2>
+
+<div class="scripture">
+    <div class="reference">Zechariah 4:10</div>
+    "For who hath despised the day of small things?"
+</div>
+
+<div class="key">
+    <div class="big">
+        Don't measure the beginning by its size.
+    </div>
+
+    <br>
+
+    <div class="big">
+        Measure it by the greatness
+        of the God who began it.
+    </div>
+</div>
+
+<p class="handwritten">
+    The God who spoke into darkness...
+    <br>
+    and created light...
+</p>
+
+<p class="subtitle">
+    is the same God who can take
+    something that looks small
+    and make something beautiful from it.
+</p>
+
+</section>
+
+
+<!-- PAGE 12 -->
+
+<section class="page">
+
+<h2>4. Obedience Activates Destiny</h2>
+
+<div class="scripture">
+    <div class="reference">James 2:17–22</div>
+    Faith without corresponding action is dead.
+</div>
+
+<div class="flow">
+
+<div class="flow-box">Manufacturer</div>
+<div class="arrow">→</div>
+<div class="flow-box">Manual</div>
+<div class="arrow">→</div>
+<div class="flow-box">Obedience</div>
+<div class="arrow">→</div>
+<div class="flow-box">Purpose</div>
+
+</div>
+
+<div class="key">
+    <div class="big">Faith believes.</div>
+    <div class="big">Faith responds.</div>
+    <div class="big">Faith obeys.</div>
+</div>
+
+<p class="handwritten">
+    Every act of obedience becomes another
+    step toward God's purpose for your life.
+</p>
+
+</section>
+
+
+<!-- PAGE 13 -->
+
+<section class="page">
+
+<h2>Look At Their Lives</h2>
+
+<div class="scripture">
+    <strong>Abraham</strong><br>
+    Genesis 12:1–4<br><br>
+
+    <strong>Esther</strong><br>
+    Esther 4:14–16<br><br>
+
+    <strong>Joseph</strong><br>
+    Genesis 37–50<br><br>
+
+    <strong>Paul</strong><br>
+    Acts 9:15–16
+</div>
+
+<p class="handwritten">
+    They didn't have the entire picture.
+    <br><br>
+    They had a word from God...
+    <br>
+    and they responded.
+</p>
+
+</section>
+
+
+<!-- PAGE 14 -->
+
+<section class="page">
+
+<h2>So What Do We Do?</h2>
+
+<div class="key">
+
+    <div class="big">1. Stay in the Word.</div>
+
+    <div class="big">2. Pray.</div>
+
+    <div class="big">3. Take the next step.</div>
+
+    <div class="big">4. Remain faithful where you are.</div>
+
+</div>
+
+<p class="handwritten">
+    Don't wait until everything makes sense.
+    <br><br>
+    Trust the Manufacturer.
+</p>
+
+</section>
+
+
+<!-- PAGE 15 -->
+
+<section class="page">
+
+<h2>Come Back To The Beginning</h2>
+
+<p class="handwritten">
+    You are the product.
+    <br><br>
+    God is the Manufacturer.
+    <br><br>
+    His Word is the manual.
+</p>
+
+<div class="flow">
+
+<div class="flow-box">Designed</div>
+<div class="arrow">→</div>
+<div class="flow-box">Trust</div>
+<div class="arrow">→</div>
+<div class="flow-box">Obey</div>
+<div class="arrow">→</div>
+<div class="flow-box">Fulfil Purpose</div>
+
+</div>
+
+<div class="key">
+
+<div class="big">
+    Don't run from the design.
+</div>
+
+<div class="big">
+    Don't despise the beginning.
+</div>
+
+<div class="big">
+    Don't fear the assignment.
+</div>
+
+<div class="big">
+    Don't forget who made you.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 16 -->
+
+<section class="page">
+
+<h2>One Last Thing...</h2>
+
+<div class="scripture">
+
+    <div class="reference">Philippians 1:6</div>
+
+    "Being confident of this very thing,
+    that He which hath begun a good work in you
+    will perform it until the day of Jesus Christ."
+
+</div>
+
+<p class="handwritten">
+    Your purpose does not depend on
+    having everything figured out.
+</p>
+
+<div class="key">
+    <div class="big">
+        It depends on trusting
+        the One who already has.
+    </div>
+</div>
+
+<h1>Trust the Manufacturer. 🌸</h1>
+
+</section>
+
+
+<!-- PAGE 17 -->
+
+<section class="page">
+
+<h2>Closing Prayer 🕊️</h2>
+
+<div class="scripture">
+
+    Father, thank You for creating us intentionally
+    and giving each of us a divine purpose.
+
+    <br><br>
+
+    Help us to trust You even when we cannot
+    see the whole path.
+
+    <br><br>
+
+    Remove every fear, doubt, and insecurity
+    that keeps us from obeying You.
+
+    <br><br>
+
+    Give us grace to remain faithful in every
+    assignment You place before us.
+
+    <br><br>
+
+    Lord, teach us to follow Your Word,
+    trust Your wisdom, and take every step
+    of faith You are calling us to take.
+
+    <br><br>
+
+    May the purpose You have placed inside us
+    be fulfilled, not for our glory,
+    but for Yours.
+
+    <br><br>
+
+    <strong>In Jesus' name, Amen. ❤️</strong>
+
+</div>
+
+<h3>🌸 Thank you for being here 🌸</h3>
+
+</section>
+
+
+<div class="controls">
+
+    <button class="prev" id="prevBtn" onclick="previousPage()">
+        ← Back
+    </button>
+
+    <button class="next" id="nextBtn" onclick="nextPage()">
+        Next →
+    </button>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+const progressBar = document.getElementById("progressBar");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+function showPage(index) {
+
+    pages.forEach(page => page.classList.remove("active"));
+
+    pages[index].classList.add("active");
+
+    const percentage =
+        ((index + 1) / pages.length) * 100;
+
+    progressBar.style.width = percentage + "%";
+
+    prevBtn.disabled = index === 0;
+
+    if (index === pages.length - 1) {
+        nextBtn.style.display = "none";
+    } else {
+        nextBtn.style.display = "block";
+    }
+
+    window.scrollTo(0,0);
+}
+
+function nextPage() {
+
+    if (currentPage < pages.length - 1) {
+
+        currentPage++;
+
+        flowerConfetti();
+
+        showPage(currentPage);
+    }
+}
+
+function previousPage() {
+
+    if (currentPage > 0) {
+
+        currentPage--;
+
+        showPage(currentPage);
+    }
+}
+
+function correct(element) {
+
+    element.classList.add("correct");
+
+    flowerConfetti();
+
+    setTimeout(() => {
+        element.innerHTML = "✓ God ❤️";
+    }, 200);
+}
+
+function flowerConfetti() {
+
+    const flowers = ["🌸","🌷","🌺","💜","🌼","✨"];
+
+    for (let i = 0; i < 18; i++) {
+
+        const flower = document.createElement("div");
+
+        flower.className = "confetti";
+
+        flower.innerHTML =
+            flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left =
+            Math.random() * 100 + "vw";
+
+        flower.style.top =
+            Math.random() * 20 + "vh";
+
+        flower.style.fontSize =
+            (18 + Math.random() * 20) + "px";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 1300);
+    }
+}
+
+showPage(currentPage);
+
+</script>
+
+</body>
+</html>
